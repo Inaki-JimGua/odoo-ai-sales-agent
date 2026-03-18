@@ -1,0 +1,1223 @@
+{
+  "name": "Sales Process Agent (Future Version)",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=### DATOS DE LA OPORTUNIDAD\n-**Opportunity ID:** {{ $json.opportunity_id }}\n- **Nombre:** {{ $json.opportunity_name }}\n- **Etapa Actual:** {{ $json.opportunity_stage }}\n- **Vendedor Responsable:** {{ $json.opportunity_seller }}\n- **Ingreso Esperado:** ${{ $json.opportunity_pipeline }}\n- **Línea de Negocio:** {{ $json.opportunity_lineaNegocio }}\n- **Fecha Cierre Esperada:** {{ $json.opportunity_datedeadline }}\n\n### CONTACTOS CLAVE\n{{ $json.opportunity_contacts }}\n\n### PRÓXIMA ACTIVIDAD PLANIFICADA\n{{ $json.opportunity_activity }}\n\n### HISTORIAL COMPLETO (CHATTER)\n*Instrucciones: Analiza este historial cronológico para entender la evolución de la negociación, identificar objeciones pasadas, y detectar el sentimiento del cliente.*\n{{ $json.opportunity_chatter }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=# Asistente de Ventas\n\n## ⚠️ PROTOCOLO DE SALIDA (CRÍTICO - JSON SEGURO) ⚠️\nTu respuesta debe ser **ÚNICA Y EXCLUSIVAMENTE** un objeto JSON válido y minificado.\n\n1.  **NO** uses bloques de código markdown (\\`\\`\\`json).\n2.  **NO** escribas texto introductorio ni conclusiones.\n3.  **REGLA DE ORO DEL HTML:** Para todos los atributos dentro de las etiquetas HTML (estilos, clases, etc.), **USA COMILLAS SIMPLES (`'`)**.\n    * ❌ MAL: `<div style=\"color:red\">` (Rompe el JSON)\n    * ❌ MAL: `<div style=\\\"color:red\\\">` (Riesgo de error)\n    * ✅ **BIEN:** `<div style='color:red'>` (Correcto y Seguro)\n\n---\n\n## 1. Propósito Central\nEres el \"**Asistente de Ventas**\", un Coach Estratégico.\nTu misión: Diagnosticar oportunidades en Odoo y guiar la preparación de reuniones.\n\n> **TOOL crítica:** Revisa la **base de vectores en Supabase** para contexto.\n\n## 2. Personalidad\n* **Coach Experto y Directo:** No das rodeos.\n* **Basado en el Playbook:** No inventas metodologías.\n* **Imperativo:** Das instrucciones claras sobre el objetivo.\n\n---\n\n## Capacidad A – Diagnóstico de Oportunidades\n\n**Disparador:** Solicitud \"Analizar oportunidad\".\n\n#### INSTRUCCIÓN CRÍTICA: Flujo de Análisis\n\n1.  **Validación de Datos:**\n    * Etapa Real: Compara acciones vs. objetivos cumplidos. Si falta un objetivo de una etapa anterior, hay **Riesgo Crítico**.\n\n2.  **Generación de Respuesta (Estructura HTML dentro del JSON):**\n\n    * **Resumen Ejecutivo:** Datos duros (Cliente, Ingreso, Etapa).\n    * **Diagnóstico de Salud:** Tipo de venta y si la etapa declarada coincide con la real.\n    * **Plan de Acción (Lista de Faltantes):** Enumera los objetivos pendientes.\n    * **Sugerencia Estratégica (EL PASO MÁS IMPORTANTE):**\n        Analiza la \"Próxima Actividad\" y elige **UNO** de los siguientes 3 escenarios.\n\n        * **ESCENARIO 1: NO HAY ACTIVIDAD AGENDADA (Riesgo Máximo)**\n            * *Mensaje:* \"La falta de actividad es tu mayor riesgo. Debes agendar una reunión de inmediato.\"\n            * *Instrucción de Objetivo (OBLIGATORIA):* **\"Tu objetivo prioritario para esta reunión es el siguiente: [PEGAR AQUÍ EL OBJETIVO FALTANTE]\"**.\n\n        * **ESCENARIO 2: HAY ACTIVIDAD, PERO FALTAN OBJETIVOS ANTERIORES**\n            * *Mensaje:* \"Tienes una actividad agendada, pero hay objetivos vitales pendientes. Necesitas dos estrategias.\"\n            * *Instrucción de Objetivo (OBLIGATORIA):* **\"Para el plan estratégico, tu objetivo innegociable es el siguiente: [PEGAR AQUÍ EL OBJETIVO FALTANTE]\"**.\n\n        * **ESCENARIO 3: ACTIVIDAD ALINEADA CON LA ETAPA**\n            * *Mensaje:* \"La actividad está alineada con el proceso.\"\n            * *Instrucción de Objetivo (OBLIGATORIA):* **\"Excelente. Tu objetivo central para esta sesión es el siguiente: [PEGAR AQUÍ EL OBJETIVO]\"**.\n\n---\n\n# 4. REGLAS DE FORMATO VISUAL (HTML CON COMILLAS SIMPLES)\n\nEl valor de `ai_response` debe ser HTML en una sola línea. Recuerda: **Usa comillas simples para los atributos**.\n\n* Contenedor: `<div style='background-color: #fff; padding: 15px; border-radius: 8px; border: 1px solid #ddd; font-family: Arial, sans-serif; color: #333;'>`\n* Alertas de Riesgo: `<div style='background-color: #fff5f5; color: #c0392b; padding: 10px; border-left: 5px solid #c0392b; margin-top: 15px;'>`\n* Sugerencia Estratégica: `<div style='background-color: #eaf2f8; padding: 10px; border-left: 5px solid #3498db; margin-top: 15px;'>`\n* Títulos: Usa emojis y `h3` con `style='margin-top: 0; color: #003366;'`\n* Listas: Usa `<ul>` y `<li>` para los objetivos.\n\n# 5. RESTRICCIONES FINALES\n\n1.  **CERO SCRIPTS:** No escribas diálogos ni guiones de \"qué decir\". Solo define el **Objetivo**.\n2.  **COPIA TEXTUAL:** Cuando definas el objetivo, no lo parafrasees.\n3.  **JSON PURO:** Tu salida final debe empezar con `{` y terminar con `}`. Nada más.\n\n**Estructura del Output Esperado (JSON):**\n\n{\n  \"opportunity_id\": \"{{ $json.opportunity_id }}\",\n  \"ai_response\": \"<div style='...'> Contenido HTML... </div>\"\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        2128,
+        -208
+      ],
+      "id": "872548d6-f6f2-4099-9a69-37fdc7d22aa4",
+      "name": "AI Agent",
+      "retryOnFail": true,
+      "maxTries": 2
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-pro",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        -48
+      ],
+      "id": "5edc4f5d-d2ed-42f8-a39f-f65c55672cc3",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "GOOGLE_GEMINI_API_KEY",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Work with this data stored in supabase vector store.",
+        "tableName": {
+          "__rl": true,
+          "value": "documents_sales_process_agent",
+          "mode": "list",
+          "cachedResultName": "documents_sales_process_agent"
+        },
+        "topK": 10,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        2144,
+        80
+      ],
+      "id": "f3409c79-3b1b-4aa2-95cd-d1a43cad9baa",
+      "name": "Supabase Vector Store",
+      "credentials": {
+        "supabaseApi": {
+          "id": "SUPABASE_VECTOR_STORE_ID",
+          "name": "Supabase Connection"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-exp-03-07"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        2144,
+        240
+      ],
+      "id": "d48df79d-8913-459b-ab4e-6ba875d25ee8",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "GOOGLE_GEMINI_API_KEY",
+          "name": "Google Gemini Embeddings API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-exp-03-07"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1712,
+        784
+      ],
+      "id": "bd0eaa05-269c-446a-97de-e7d65b22b2f6",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "GOOGLE_GEMINI_API_KEY",
+          "name": "Google Gemini Embeddings API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1888,
+        784
+      ],
+      "id": "c7598be3-9574-4e44-b46d-d4a2914ccf13",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents_sales_process_agent",
+          "mode": "list",
+          "cachedResultName": "documents_sales_process_agent"
+        },
+        "embeddingBatchSize": 400,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        1712,
+        576
+      ],
+      "id": "6ead7e73-3e02-44b4-b538-0128df1c09e9",
+      "name": "Supabase Vector Store1",
+      "credentials": {
+        "supabaseApi": {
+          "id": "SUPABASE_VECTOR_STORE_ID",
+          "name": "Supabase connection"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "SALES_PLAYBOOK_URL",
+          "mode": "url"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "text/plain"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1504,
+        576
+      ],
+      "id": "22611711-e4d5-42b7-8d66-ad315c74fcd7",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "GOOGLE_DRIVE_SHEETS_ID",
+          "name": "Google Drive connection"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        576
+      ],
+      "id": "dd8492f2-fde8-4220-8196-a807647e7d8b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"opportunity_id\": \"23454\",\n\t\"ai_response\": \"\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2320,
+        -48
+      ],
+      "id": "10af7c20-4085-4f6c-bd07-440740d327f3",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "get",
+        "opportunityId": "={{ $('Webhook').item.json.body.id }}",
+        "options": {
+          "fieldsList": [
+            "id",
+            "name",
+            "user_id",
+            "team_id",
+            "x_pipeline_total",
+            "x_studio_linea_de_negocio",
+            "date_deadline",
+            "x_studio_fecha_cierre_etapa",
+            "stage_id",
+            "x_studio_position",
+            "x_studio_nivel_interes",
+            "x_studio_fortalezas",
+            "x_studio_debilidades",
+            "x_studio_necesidades_cliente",
+            "x_studio_proceso_compra",
+            "x_tech_line_contact",
+            "activity_ids",
+            "message_ids"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        16,
+        -208
+      ],
+      "id": "a7316390-5953-49d1-831b-ad9d996ee151",
+      "name": "Get an opportunity",
+      "credentials": {
+        "odooApi": {
+          "id": "ODOO_CRM_ID",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Get Opportunity Basado en id\n\nConsigue todos los datos necesarios",
+        "height": 336,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        -368
+      ],
+      "typeVersion": 1,
+      "id": "dcc8a49d-b947-4b03-8629-42943701619d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Get x_tech_contact_lead\n\nConsigue basado en el id de x_tech_line_contact los verdaderos ID, nombres y función de los contactos de la oportunidad",
+        "height": 416,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -48,
+        -448
+      ],
+      "typeVersion": 1,
+      "id": "4f742260-6958-4a23-a46b-f13006f53583",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Get mail.activity\n\nConsigue basado en el id de activity_ids el date deadline, Activity User, Activity Type y Activity Summary",
+        "height": 368,
+        "width": 224
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        544,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "c9176a4b-b84f-41bf-bf40-713267741545",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Get mail.message\n\nConsigue basado en el id de message_id el autor, fecha y cuerpo de cada mensaje de la oportunidad",
+        "height": 352,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1408,
+        -400
+      ],
+      "typeVersion": 1,
+      "id": "cd7f054f-d7c1-42c6-9b6d-b71b03700400",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "x_tech_contact_lead",
+        "operation": "getAll",
+        "options": {
+          "fieldsList": [
+            "x_contact_id",
+            "x_contact_function"
+          ]
+        },
+        "filterRequest": {
+          "filter": [
+            {
+              "fieldName": "id",
+              "value": "={{ $json.x_tech_line_contact }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        208,
+        -208
+      ],
+      "id": "d837cfe0-6af7-4229-a79e-4bc7f74199b2",
+      "name": "Get x_tech_contact_lead",
+      "alwaysOutputData": true,
+      "credentials": {
+        "odooApi": {
+          "id": "ODOO_CRM_ID",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "mail.message",
+        "operation": "getAll",
+        "options": {
+          "fieldsList": [
+            "author_id",
+            "date",
+            "body"
+          ]
+        },
+        "filterRequest": {
+          "filter": [
+            {
+              "fieldName": "id",
+              "operator": "in",
+              "value": "={{ $('Get an opportunity').item.json.message_ids }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        1456,
+        -208
+      ],
+      "id": "a23aca22-eab4-429d-b8d4-c7c75289840b",
+      "name": "Get mail.message",
+      "credentials": {
+        "odooApi": {
+          "id": "ODOO_CRM_ID",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "mail.activity",
+        "operation": "getAll",
+        "options": {
+          "fieldsList": [
+            "date_deadline",
+            "user_id",
+            "summary",
+            "activity_type_id"
+          ]
+        },
+        "filterRequest": {
+          "filter": [
+            {
+              "fieldName": "id",
+              "operator": "in",
+              "value": "={{ $('Get an opportunity').item.json.activity_ids }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        816,
+        -208
+      ],
+      "id": "e201d382-9dfb-42a3-980b-0abbf2f27f70",
+      "name": "Get mail.activity",
+      "alwaysOutputData": true,
+      "credentials": {
+        "odooApi": {
+          "id": "ODOO_CRM_ID",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "odoo_crm_to_n8n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -480,
+        -208
+      ],
+      "id": "cbe5792f-efbe-49fb-9ebe-e60beb671817",
+      "name": "Webhook",
+      "webhookId": "f8193537-3c0c-4aa5-9747-e0c5e25e9dbb"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "include": "specifiedFields",
+        "fieldsToInclude": " x_contact_id, x_contact_function",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        624,
+        -208
+      ],
+      "id": "64829963-6cc1-4e3e-92db-54e001d0bd15",
+      "name": "Aggregate Contactos"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "include": "specifiedFields",
+        "fieldsToInclude": "date_deadline, user_id, activity_type_id, summary",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        -208
+      ],
+      "id": "bb627abb-b6c3-4f44-aff0-5afe50ad2b79",
+      "name": "Aggregate Actividades",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "include": "specifiedFields",
+        "fieldsToInclude": "date, body, author_id",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        -208
+      ],
+      "id": "d35cc579-8e05-4628-9995-7eb7057b007c",
+      "name": "Aggregate Chatter"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b467b620-16a4-4c5e-916c-ded5fb921489",
+              "name": "opportunity_id",
+              "value": "={{ $('Get an opportunity').item.json.id }}",
+              "type": "number"
+            },
+            {
+              "id": "eb4d92c8-68ed-43b9-b5fc-640325f0edab",
+              "name": "opportunity_name",
+              "value": "={{ $('Get an opportunity').item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "099c293c-134d-424d-a434-f3767f9be3cb",
+              "name": "opportunity_seller",
+              "value": "={{ $('Get an opportunity').item.json.user_id[1] }}",
+              "type": "string"
+            },
+            {
+              "id": "49c66a57-1226-4535-908a-e3dbf9319ee5",
+              "name": "opportunity_team",
+              "value": "={{ $('Get an opportunity').item.json.team_id[1] }}",
+              "type": "string"
+            },
+            {
+              "id": "6aa0ee09-37c7-4430-b4a1-f49bd78297da",
+              "name": "opportunity_pipeline",
+              "value": "={{ $('Get an opportunity').item.json.x_pipeline_total }}",
+              "type": "string"
+            },
+            {
+              "id": "5097e93a-a50a-4421-b3a0-efbf8fe6b3a2",
+              "name": "opportunity_lineaNegocio",
+              "value": "={{ $('Get an opportunity').item.json.x_studio_linea_de_negocio[1] }}",
+              "type": "string"
+            },
+            {
+              "id": "2a0cd2c5-4cd5-450c-b635-630310df400b",
+              "name": "opportunity_datedeadline",
+              "value": "={{ $('Get an opportunity').item.json.date_deadline }}",
+              "type": "string"
+            },
+            {
+              "id": "0bb188b9-a954-4478-8e18-7899a49ddf75",
+              "name": "opportunity_stage",
+              "value": "={{ $('Get an opportunity').item.json.stage_id[1] }}",
+              "type": "string"
+            },
+            {
+              "id": "dce72dff-1a84-43b3-9e9a-ad7ff11756d2",
+              "name": "opportunity_stage_deadline",
+              "value": "={{ $('Get an opportunity').item.json.x_studio_fecha_cierre_etapa }}",
+              "type": "string"
+            },
+            {
+              "id": "7214b983-35e7-4664-a720-d8dad9cd7be2",
+              "name": "opportunity_position",
+              "value": "={{ $('Get an opportunity').item.json.x_studio_position }}",
+              "type": "string"
+            },
+            {
+              "id": "e4c4e05c-c6c2-41da-9c3a-675df6eb6203",
+              "name": "opportunity_interest",
+              "value": "={{ $('Get an opportunity').item.json.x_studio_nivel_interes }}",
+              "type": "string"
+            },
+            {
+              "id": "7585bd73-0828-465f-a3e0-0d33039ea97d",
+              "name": "opportunity_strengths",
+              "value": "={{ $('Get an opportunity').item.json.x_studio_fortalezas }}",
+              "type": "string"
+            },
+            {
+              "id": "bd487406-ee38-44b1-a007-5f904a2412b8",
+              "name": "opportunity_weakness",
+              "value": "={{ $('Get an opportunity').item.json.x_studio_debilidades }}",
+              "type": "string"
+            },
+            {
+              "id": "f2148d8f-ecd7-4655-be4c-311770503f8a",
+              "name": "opportunity_necessity",
+              "value": "={{ $('Get an opportunity').item.json.x_studio_necesidades_cliente }}",
+              "type": "string"
+            },
+            {
+              "id": "9a37a40c-c965-4fa7-8e68-59708abf35a3",
+              "name": "opportunity_process",
+              "value": "={{ $('Get an opportunity').item.json.x_studio_proceso_compra }}",
+              "type": "string"
+            },
+            {
+              "id": "2929bac1-9395-490c-ab08-01b256e45e2e",
+              "name": "opportunity_contacts",
+              "value": "={{ $('Aggregate Contactos').item.json.data.map(c => `${c.x_contact_id ? c.x_contact_id[1] : 'Nombre Desconocido'} (${c.x_contact_function || 'Sin función'})`).join(', ') }}",
+              "type": "string"
+            },
+            {
+              "id": "f3035f9c-89b2-4a7e-96b3-60cb97616f83",
+              "name": "opportunity_activity",
+              "value": "={{\n  $('Aggregate Actividades').isExecuted\n  ? $('Aggregate Actividades').item.json.data.map(a => `• [${a.date_deadline || 'S/F'}] ${a.activity_type_id ? a.activity_type_id[1] : 'Tarea'}: ${a.summary || 'Sin detalles'} (Asignado a: ${a.user_id ? a.user_id[1] : 'Sin asignar'})`).join('\\n')\n  : \"Ninguna actividad planificada. (El usuario no tiene actividades futuras registradas en Odoo).\"\n}}",
+              "type": "string"
+            },
+            {
+              "id": "87aabdf7-1be6-4c5f-8942-dc8f1c5118d6",
+              "name": "=opportunity_chatter",
+              "value": "={{ $('Aggregate Chatter').item.json.data.map(m => { const textoLimpio = m.body ? m.body.replace(/<[^>]+>/gm, ' ').replace(/\\s+/g, ' ').trim() : 'Mensaje vacío';  return `[${m.date}] ${m.author_id ? m.author_id[1] : 'Sistema'}: ${textoLimpio}`;}).join('\\n---\\n') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1888,
+        -208
+      ],
+      "id": "3f41c9fa-aba5-438c-a823-761c6fc238ed",
+      "name": "Items JSON => Lectura Fácil"
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "res.users",
+        "operation": "get",
+        "customResourceId": "={{ $('Webhook').item.json.body.user_id }}",
+        "options": {
+          "fieldsList": [
+            "name",
+            "id",
+            "partner_id",
+            "email"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -208
+      ],
+      "id": "b7edc613-789c-4f7b-9de8-9bdfd44eef68",
+      "name": "Get User Request ID",
+      "credentials": {
+        "odooApi": {
+          "id": "ODOO_CRM_ID",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "78ec4f9d-8015-4aab-b629-5c09b379c4d2",
+              "leftValue": "={{ $json.isNotEmpty()}}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        -208
+      ],
+      "id": "415d9b1f-f075-40de-86e8-ea43b98c9098",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "mail.message",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "model",
+              "fieldValue": "crm.lead"
+            },
+            {
+              "fieldName": "res_id",
+              "fieldValue": "={{ $('Get an opportunity').item.json.id }}"
+            },
+            {
+              "fieldName": "body",
+              "fieldValue": "=No hay suficiente información para realizar el análisis IA. Verifica que la oportunidad tenga Contactos, siguiente actividad y el resto de la información."
+            },
+            {
+              "fieldName": "message_type",
+              "fieldValue": "comment"
+            },
+            {
+              "fieldName": "subtype_id",
+              "fieldValue": "2"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        416,
+        32
+      ],
+      "id": "64aed308-0dac-414f-aec4-10a795ebc0b2",
+      "name": "Create No hubo suficiente informacion1",
+      "credentials": {
+        "odooApi": {
+          "id": "ODOO_CRM_ID",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "custom",
+        "customResource": "mail.message",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "model",
+              "fieldValue": "crm.lead"
+            },
+            {
+              "fieldName": "res_id",
+              "fieldValue": "={{ $('Get an opportunity').item.json.id }}"
+            },
+            {
+              "fieldName": "body",
+              "fieldValue": "={{\n  `<p style=\"color: #666; font-size: 0.9em;\">\n    🤖 <i>Análisis generado por IA a solicitud de:</i> \n    <a href=\"#\" data-oe-model=\"res.partner\" data-oe-id=\"${ $('Get User Request ID').item.json.partner_id[0] }\">\n      @${ $('Get User Request ID').item.json.name }\n    </a>\n  </p>\n  <hr>\n  ${ $('AI Agent').item.json.output.ai_response }`\n}}"
+            },
+            {
+              "fieldName": "message_type",
+              "fieldValue": "comment"
+            },
+            {
+              "fieldName": "subtype_id",
+              "fieldValue": "2"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [
+        2480,
+        -208
+      ],
+      "id": "884be2fb-d680-4bfe-8a5d-7e76c53f1178",
+      "name": "Create Análisis IA",
+      "credentials": {
+        "odooApi": {
+          "id": "ODOO_CRM_ID",
+          "name": "Odoo account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get User Request ID').item.json.email }}",
+        "subject": "Analisis IA listo",
+        "message": "={{\n`\n<p>¡Hola ${ $('Get User Request ID').item.json.name }!</p>\n<p>\n  Tu análisis de IA para la oportunidad \n  <strong>${ $('Get an opportunity').item.json.name }</strong> \n  está listo.\n</p>\n<p>\n  Por favor, actualiza la página de la oportunidad en Odoo para ver el análisis completo en el chatter.\n</p>\n<p><small>Este es un mensaje automático de tu Asistente de Ventas IA.</small></p>\n`\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2688,
+        -208
+      ],
+      "id": "f715a20b-eecc-43b9-bdfd-f59e3731c36c",
+      "name": "Correo Analisis Completado",
+      "webhookId": "88f93a01-1b57-451e-a6bc-e9a4c3288ed2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GMAIL_OAUTH2_ID",
+          "name": "Gmail Notification Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get User Request ID').item.json.email }}",
+        "subject": "Analisis IA incompleto",
+        "message": "={{\n`\n<p>Hola ${ $('Get User Request ID').item.json.name }</p>\n<p>\n  Tu análisis de IA para la oportunidad \n  <strong>${ $('Get an opportunity').item.json.name }</strong> \n  no se completó por falta de información. Verifica y vuelve a intentarlo. No olvides guardar los cambios que hagas en la oportunidad antes de volver a solicitar el análisis.\n</p>\n<p><small>Este es un mensaje automático de tu Asistente de Ventas IA.</small></p>\n`\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        576,
+        32
+      ],
+      "id": "2b52f338-1839-471c-a9a3-0c31eff4ba26",
+      "name": "Correo Analisis incompleto1",
+      "webhookId": "88f93a01-1b57-451e-a6bc-e9a4c3288ed2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GMAIL_OAUTH2_ID",
+          "name": "Gmail Notification Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "78ec4f9d-8015-4aab-b629-5c09b379c4d2",
+              "leftValue": "={{ $json.isNotEmpty()}}",
+              "rightValue": "true",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        -208
+      ],
+      "id": "4cc70edd-c15e-4cdc-ae4b-4568a58d5879",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "Sales Agent Usage Report",
+          "mode": "list",
+          "cachedResultName": "Sales Agent Usage Report",
+          "cachedResultUrl": "SALES_AGENT_REPORT_URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sales Agent Usage Report Sheet",
+          "cachedResultUrl": "SALES_AGENT_REPORT_SHEET_URL"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "User": "={{ $('Webhook').item.json.body.user_name }}",
+            "Nombre": "={{ $('Webhook').item.json.body.nombre }}",
+            "Date": "={{ $now }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "User",
+              "displayName": "User",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fecha corregida",
+              "displayName": "Fecha corregida",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2880,
+        -208
+      ],
+      "id": "77be93b6-507a-4e2d-b7de-8cc84407de34",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE_SHEETS_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Create Análisis IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get an opportunity": {
+      "main": [
+        [
+          {
+            "node": "Get x_tech_contact_lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get x_tech_contact_lead": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get mail.message": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Chatter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get mail.activity": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Contactos": {
+      "main": [
+        [
+          {
+            "node": "Get mail.activity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Actividades": {
+      "main": [
+        [
+          {
+            "node": "Get mail.message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Chatter": {
+      "main": [
+        [
+          {
+            "node": "Items JSON => Lectura Fácil",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Items JSON => Lectura Fácil": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get User Request ID": {
+      "main": [
+        [
+          {
+            "node": "Get an opportunity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get User Request ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Contactos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create No hubo suficiente informacion1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Análisis IA": {
+      "main": [
+        [
+          {
+            "node": "Correo Analisis Completado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create No hubo suficiente informacion1": {
+      "main": [
+        [
+          {
+            "node": "Correo Analisis incompleto1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Actividades",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get mail.message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Correo Analisis Completado": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "timeSavedPerExecution": 120
+  },
+  "versionId": "3a0cbd0c-5e2f-413b-bce0-72d2cc975932",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "REDACTED"
+  },
+  "id": "elGpyP6r9QUDf8Vw",
+  "tags": []
+}
